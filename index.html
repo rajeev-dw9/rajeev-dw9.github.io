@@ -12,7 +12,7 @@
 
     <link rel="preload" href="/assets/fonts/NewCM10-Book.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/NewCM10-Bold.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/assets/css/main.css?v=20261115" />
+    <link rel="stylesheet" href="/assets/css/main.css?v=20261123b" />
 
     <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
     <link rel="icon" href="/assets/img/favicon-32.png?v=2" type="image/png" sizes="32x32" />
@@ -201,11 +201,12 @@
           Most of it is some version of Eq. (1): train a model so the group it serves worst is still served well.
         </p>
         <div class="equation" role="math" aria-label="Equation 1: minimise over theta the maximum over groups g of the expected loss of f theta on group g">
-          <span class="op">min<small>𝜃</small></span>
-          <span class="op">max<small>𝑔∈𝒢</small></span>
-          <span>𝔼<sub>(𝑥,𝑦)∼𝑃<sub>𝑔</sub></sub>[ ℓ(𝑓<sub>𝜃</sub>(𝑥), 𝑦) ]</span>
+          <span class="op term" tabindex="0">min<small>𝜃</small></span>
+          <span class="op term" tabindex="0">max<small>𝑔∈𝒢</small></span>
+          <span class="term" tabindex="0">𝔼<sub>(𝑥,𝑦)∼𝑃<sub>𝑔</sub></sub>[ ℓ(𝑓<sub>𝜃</sub>(𝑥), 𝑦) ]</span>
           <span class="num">(1)</span>
         </div>
+        <p class="eq-note" aria-hidden="true"><span class="d">Point at a term to read Eq. (1) in words.</span><span class="n1">min over 𝜃: <i>train the model…</i></span><span class="n2">max over groups 𝑔: <i>…so that even its worst-off group…</i></span><span class="n3">expected loss on 𝑃<sub>𝑔</sub>: <i>…has a low average error.</i></span></p>
         <p>
           I came to machine learning from statistics: an
           <a href="https://www.curaj.ac.in/departments/department-statistics" target="_blank" rel="noopener">Integrated M.Sc. at Central University of Rajasthan</a>
@@ -365,7 +366,7 @@
     <div class="page-wide">
       <nav class="footer-profiles" aria-label="Research profiles"><span>Indexed at</span> <a href="https://orcid.org/0000-0002-2127-564X" target="_blank" rel="noopener me">ORCID</a> · <a href="https://dblp.org/pid/389/9708.html" target="_blank" rel="noopener me">DBLP</a> · <a href="https://arxiv.org/a/ranjandwivedi_r_1" target="_blank" rel="noopener me">arXiv</a> · <a href="https://www.semanticscholar.org/author/2253491717" target="_blank" rel="noopener me">Semantic Scholar</a> · <a href="https://openreview.net/profile?id=~Rajeev_Ranjan_Dwivedi1" target="_blank" rel="noopener me">OpenReview</a></nav>
       <p>© 2026 Rajeev Ranjan Dwivedi</p>
-      <p>Last compiled November 2026</p>
+      <p>Last compiled November 2026<span id="typeset"></span></p>
     </div>
   </footer>
 
@@ -382,11 +383,29 @@
       var img = document.getElementById('portrait');
       var cap = document.getElementById('portrait-caption');
       var i = 0;
+      var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var timer;
       img.addEventListener('click', function () {
         i = (i + 1) % captions.length;
-        cap.innerHTML = '<b>Fig. 1.</b> ' + captions[i];
+        var text = captions[i], n = 0;
+        clearInterval(timer);
+        cap.setAttribute('aria-label', 'Fig. 1. ' + text);
+        if (still) { cap.innerHTML = '<b>Fig. 1.</b> ' + text; return; }
+        cap.classList.add('typing');
+        timer = setInterval(function () {
+          n += 1;
+          cap.innerHTML = '<b>Fig. 1.</b> ' + text.slice(0, n).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+          if (n >= text.length) { clearInterval(timer); cap.classList.remove('typing'); }
+        }, 22);
       });
     })();
+  </script>
+  <script>
+    // Honest typesetting time: from navigation start to the load event.
+    addEventListener('load', function () {
+      var el = document.getElementById('typeset');
+      if (el && performance.now) el.textContent = ' · typeset in ' + (performance.now() / 1000).toFixed(2) + ' s';
+    });
   </script>
 </body>
 </html>

@@ -12,7 +12,7 @@
 
     <link rel="preload" href="/assets/fonts/NewCM10-Book.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/NewCM10-Bold.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/assets/css/main.css?v=20261115" />
+    <link rel="stylesheet" href="/assets/css/main.css?v=20261123b" />
 
     <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
     <link rel="icon" href="/assets/img/favicon-32.png?v=2" type="image/png" sizes="32x32" />
@@ -637,9 +637,16 @@
     <div class="page-wide">
       <nav class="footer-profiles" aria-label="Research profiles"><span>Indexed at</span> <a href="https://orcid.org/0000-0002-2127-564X" target="_blank" rel="noopener me">ORCID</a> · <a href="https://dblp.org/pid/389/9708.html" target="_blank" rel="noopener me">DBLP</a> · <a href="https://arxiv.org/a/ranjandwivedi_r_1" target="_blank" rel="noopener me">arXiv</a> · <a href="https://www.semanticscholar.org/author/2253491717" target="_blank" rel="noopener me">Semantic Scholar</a> · <a href="https://openreview.net/profile?id=~Rajeev_Ranjan_Dwivedi1" target="_blank" rel="noopener me">OpenReview</a></nav>
       <p>© 2026 Rajeev Ranjan Dwivedi</p>
-      <p>Last compiled November 2026</p>
+      <p>Last compiled November 2026<span id="typeset"></span></p>
     </div>
   </footer>
 
+  <script>
+    // Honest typesetting time: from navigation start to the load event.
+    addEventListener('load', function () {
+      var el = document.getElementById('typeset');
+      if (el && performance.now) el.textContent = ' · typeset in ' + (performance.now() / 1000).toFixed(2) + ' s';
+    });
+  </script>
 </body>
 </html>
