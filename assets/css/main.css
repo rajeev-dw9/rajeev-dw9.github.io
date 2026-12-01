@@ -22,6 +22,11 @@
 
 html { -webkit-text-size-adjust: 100%; }
 
+/* Lenis (assets/js/smooth-scroll.js) adds these classes to <html> */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-stopped { overflow: clip; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+
 body {
   margin: 0;
   background: #ffffff;
@@ -361,7 +366,8 @@ main { counter-reset: sec; }
 .paper-figure picture, .figure picture { display: contents; }
 
 /* ------------------------------------------------------------------
-   Motion. CSS only (no libraries, no extra requests).
+   Motion. CSS only, apart from the inertial wheel scrolling (Lenis, see
+   assets/js/smooth-scroll.js).
    Everything sits behind prefers-reduced-motion, and the scroll reveals
    use native scroll-driven animations: browsers without support simply
    show the page static. The h1 and portrait (LCP candidates) never fade.
